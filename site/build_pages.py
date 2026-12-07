@@ -32,6 +32,17 @@ H1 = {
     "bernard": "Couple, deux salaires médians et 2 enfants : l'écart avec les aides en 2026",
 }
 
+SEO_OVERRIDE = {
+    "auto-entrepreneur-rsa-prime-activite": (
+        "Prime d'activité auto-entrepreneur 2026 : montant et RSA",
+        "Prime d'activité d'un auto-entrepreneur selon son chiffre d'affaires : barème mensuel 2026, abattement de 50 % "
+        "retenu par la CAF, déclaration trimestrielle et cumul avec le RSA. Calcul détaillé avec OpenFisca."),
+    "famille-nombreuse-4-enfants-rsa-ou-travail": (
+        "RSA et allocations pour 4 enfants en 2026 : et si on travaille ?",
+        "Combien touche une famille de 4 enfants avec un seul salaire ? RSA, allocations familiales, prime d'activité "
+        "et écart avec le salaire au SMIC en 2026. Calcul détaillé avec OpenFisca."),
+}
+
 def eur(v):
     return f"{v:,.0f}".replace(",", " ") + " €"
 
@@ -157,6 +168,8 @@ def page(d, slug, others):
     desc = (f"{l0} : {eur(d['base']['rd'])} par mois ; {l1} : {eur(d['full']['rd'])}, soit {'+' if gain>=0 else '−'}{eur(abs(gain))}. "
             f"Reste à vivre de {eur(d['rav0'])} à {eur(d['rav1'])}. Calcul détaillé 2026 (aides, impôt, frais) avec OpenFisca.")
     title = h1 if "2026" in h1 else f"{h1} (2026)"
+    if slug in SEO_OVERRIDE:  # titre et description ciblés sur les requêtes réelles (Search Console, 28 jours)
+        title, desc = SEO_OVERRIDE[slug]
     mx = max(d["base"]["rd"], d["full"]["rd"], 1)
     w = lambda v: max(0, v) / mx * 100
     table = "\n".join(f"<tr><td>{html.escape(n)}</td><td>{eur(a)}</td><td>{eur(c)}</td></tr>" for n, a, c in lines(d))
