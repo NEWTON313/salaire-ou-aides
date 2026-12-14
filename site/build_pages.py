@@ -33,6 +33,10 @@ H1 = {
 }
 
 SEO_OVERRIDE = {
+    "mere-seule-2-enfants-rsa-ou-travail": (
+        "Mère seule avec 2 enfants : aides et salaire en 2026",
+        "Mère célibataire avec 2 enfants : combien touche-t-elle au RSA, et que rapporte un travail au SMIC ? "
+        "Prime d'activité, aide au logement, allocations : le calcul 2026 avec OpenFisca."),
     "auto-entrepreneur-rsa-prime-activite": (
         "Prime d'activité auto-entrepreneur 2026 : montant et RSA",
         "Prime d'activité d'un auto-entrepreneur selon son chiffre d'affaires : barème mensuel 2026, abattement de 50 % "

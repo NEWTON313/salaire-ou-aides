@@ -72,6 +72,9 @@ def sandrine(d):
         ("Que rapporte un emploi au SMIC à une mère seule ?",
          f"{eur(d['gain'])} de plus par mois dans cet exemple, soit seulement {dec(d['kept10'])} € sur 10 € de salaire. "
          f"Le RSA disparaît, l'aide au logement baisse, et la voiture, les repas et le périscolaire coûtent {eur(f['frais'])} par mois."),
+        ("Quelle aide pour une mère célibataire qui travaille avec 2 enfants ?",
+         f"Au SMIC, elle garde une prime d'activité d'environ {eur(f['pa'])} par mois, {eur(f['apl'])} d'aide au logement et {eur(f['fam'])} de prestations familiales. "
+         f"Le RSA s'arrête. Son revenu disponible passe de {eur(b['rd'])} sans emploi à {eur(f['rd'])} au SMIC : les aides ne compensent pas toute la perte de revenus liée au RSA."),
     ]
     body = f"""
 <h2>RSA, prime d'activité et allocations selon le salaire</h2>
