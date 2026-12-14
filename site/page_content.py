@@ -110,9 +110,9 @@ def diallo(d):
          f"{eur(d['gain'])} de plus par mois, soit {dec(d['kept10'])} € sur 10 € de salaire. "
          "Avec un seul salaire, la famille reste largement aidée : prime d'activité, aide au logement et prestations familiales continuent."),
         ("Combien touche un couple avec 4 enfants ?",
-         f"Quand aucun des deux parents ne travaille, le couple reçoit environ {eur(b['rsa'])} de RSA, {eur(b['apl'])} d'aide au logement et "
-         f"{eur(b['fam'])} de prestations familiales, soit un revenu disponible d'environ {eur(b['rd'])} par mois. "
-         f"Avec un salaire au SMIC pour un des deux parents, il passe à environ {eur(f['rd'])}, soit {eur(d['gain'])} de plus."),
+         f"Sans emploi, un couple avec quatre enfants reçoit environ {eur(b['rsa'])} de RSA, {eur(b['apl'])} d'aide au logement et {eur(b['fam'])} de prestations familiales, "
+         f"soit un revenu disponible de {eur(b['rd'])} par mois. Avec un SMIC pour l'un des deux parents, il passe à {eur(f['rd'])} : "
+         f"la prime d'activité ({eur(f['pa'])}) et les prestations familiales ({eur(f['fam'])}) restent versées."),
     ]
     body = f"""
 <h2>RSA, prime d'activité et allocations selon le salaire</h2>
